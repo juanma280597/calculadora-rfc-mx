@@ -584,7 +584,7 @@ a:hover {
   margin-top: 0.85rem;
 }
 
-.print-disclaimer-box strong {
+.print-disclaimer-box strong:first-child {
   display: block;
   margin-bottom: 0.2rem;
 }
