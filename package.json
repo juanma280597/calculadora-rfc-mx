@@ -1,0 +1,9 @@
+{
+  "name": "calculadora-rfc-mx",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Calculadora estática y determinista de RFC mexicano (Personas Físicas) con homoclave y versión imprimible.",
+  "scripts": {
+    "test": "node --test tests/rfc.test.cjs"
+  }
+}

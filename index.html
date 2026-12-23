@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de RFC Mexicano con Homoclave (Gratis e Imprimible) | RFC MX</title>
+  <meta name="description" content="Calcula tu RFC mexicano con homoclave y dígito verificador al instante, 100% en tu navegador y gratis. Incluye desglose paso a paso, comparación con CURP y hoja o tarjeta imprimible.">
+  <link rel="canonical" href="https://calculadora-rfc-mx.pages.dev/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0f172a">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Calculadora de RFC Mexicano con Homoclave (Gratis e Imprimible)">
+  <meta property="og:description" content="Calcula tu RFC mexicano con homoclave y dígito verificador según las reglas públicas del SAT, 100% en tu navegador. Incluye versión imprimible en hoja carta o tarjeta.">
+  <meta property="og:url" content="https://calculadora-rfc-mx.pages.dev/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Calculadora de RFC Mexicano con Homoclave">
+  <meta name="twitter:description" content="Cálculo determinista del RFC mexicano con homoclave, comparación con CURP y hoja o tarjeta imprimible.">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Calculadora de RFC Mexicano",
+        "url": "https://calculadora-rfc-mx.pages.dev/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "es-MX",
+        "isAccessibleForFree": true,
+        "description": "Calculadora determinista gratuita de RFC mexicano para personas físicas con homoclave, dígito verificador, comparación con CURP y resumen imprimible.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "MXN"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿El RFC calculado aquí tiene validez oficial ante el SAT?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Esta herramienta es únicamente informativa. Aunque sigue el algoritmo público de la SHCP/SAT (solicitud INFOMEX 0610100135506), el único documento oficial es la Constancia de Situación Fiscal (CSF) o la Cédula de Identificación Fiscal (CIF) emitida directamente por el SAT."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Por qué mi homoclave real del SAT puede ser distinta a la calculada?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cuando dos personas comparten el mismo nombre completo y fecha de nacimiento (homonimia), el SAT puede asignar una clave diferenciadora alternativa para evitar duplicados en su padrón. Si ya conoces tu homoclave oficial, puedes escribirla en la opción avanzada para imprimir tu ficha informativa con ella."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Mis datos personales se envían a algún servidor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Todo el cálculo ocurre en JavaScript dentro de tu propio navegador. No enviamos, guardamos ni registramos tu nombre, fecha de nacimiento, CURP ni RFC."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Por qué las primeras 4 letras de mi RFC y mi CURP a veces no coinciden?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "La CURP (RENAPO) usa una lista de 81 palabras inconvenientes y sustituye la segunda letra por X, mientras que el RFC (SAT) usa una lista de 41 palabras inconvenientes y sustituye la cuarta letra por X. También hay diferencias en apellidos de 1 o 2 letras y personas con un solo apellido."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="print-carta">
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">RFC</span>
+        <span>Calculadora RFC MX</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="/" aria-current="page">Calculadora</a>
+        <a href="/algoritmo.html">Algoritmo</a>
+        <a href="/acerca-de.html">Acerca de</a>
+        <a href="/privacidad.html">Privacidad</a>
+        <a href="/terminos.html">Términos</a>
+        <a href="/contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+  <div class="unofficial-banner no-print">
+    <div class="container">
+      <p><strong>Herramienta informativa independiente (no oficial).</strong> No estamos afiliados al SAT ni al Gobierno de México. Para tramitar o descargar tu Constancia de Situación Fiscal oficial entra al <a href="https://www.sat.gob.mx/portal/public/tramites/constancia-de-situacion-fiscal" target="_blank" rel="noopener noreferrer">portal oficial del SAT</a>.</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <section class="hero no-print">
+      <h1>Calculadora de RFC Mexicano con Homoclave</h1>
+      <p class="hero-lead">Calcula al instante tu Registro Federal de Contribuyentes (Personas Físicas) con homoclave y dígito verificador siguiendo las reglas públicas del Instructivo SHCP/SAT. Incluye desglose paso a paso y resumen imprimible.</p>
+      <div class="privacy-badge" aria-label="Aviso de privacidad">
+        <span aria-hidden="true">🔒</span>
+        <span>100% en tu navegador — ningún dato sale de tu dispositivo</span>
+      </div>
+    </section>
+
+    <section class="calc-grid no-print" aria-label="Formulario y resultado de RFC">
+      <div class="card">
+        <h2>1. Ingresa tus datos</h2>
+        <form id="rfc-form" novalidate>
+          <div class="field">
+            <label for="nombre">Nombre(s) *</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Ej. Carlos Alberto o María Luisa" required>
+            <span class="hint">Tal como aparece en tu acta de nacimiento (puedes incluir acentos o Ñ).</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="apellido-paterno">Apellido paterno</label>
+              <input id="apellido-paterno" name="apellido-paterno" type="text" autocomplete="family-name" placeholder="Ej. Hernández">
+            </div>
+            <div class="field">
+              <label for="apellido-materno">Apellido materno</label>
+              <input id="apellido-materno" name="apellido-materno" type="text" placeholder="Ej. Morales">
+            </div>
+          </div>
+          <p class="hint" style="margin:-0.45rem 0 0.9rem;font-size:0.8rem;color:#475569;">Si solo tienes un apellido en tu acta, deja el otro campo en blanco (Regla 7).</p>
+
+          <div class="field">
+            <label for="fecha-nacimiento">Fecha de nacimiento *</label>
+            <input id="fecha-nacimiento" name="fecha-nacimiento" type="date" min="1900-01-01" required>
+          </div>
+
+          <details class="optional-box">
+            <summary>Opciones avanzadas (comparar con CURP o usar homoclave manual)</summary>
+            <div class="field">
+              <label for="curp-opcional">CURP de 18 caracteres (opcional)</label>
+              <input id="curp-opcional" name="curp-opcional" type="text" maxlength="18" placeholder="Ej. HEMC920514HDFRRL09">
+              <span class="hint">Sirve para verificar formato y comparar los primeros 10 caracteres contra tu RFC.</span>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="homoclave-manual">Homoclave oficial del SAT (opcional, 2 o 3 caracteres)</label>
+              <input id="homoclave-manual" name="homoclave-manual" type="text" maxlength="3" placeholder="Ej. A12">
+              <span class="hint">Úsala si tu Constancia del SAT tiene una homoclave distinta por colisión.</span>
+            </div>
+          </details>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Calcular RFC</button>
+            <button type="button" id="btn-ejemplo" class="btn btn-secondary">Cargar ejemplo</button>
+            <button type="button" id="btn-limpiar" class="btn btn-secondary">Limpiar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" aria-live="polite">
+        <h2>2. Resultado y desglose</h2>
+        <div class="rfc-display-box">
+          <div class="rfc-display-label">RFC calculado (13 posiciones — Persona Física)</div>
+          <div id="rfc-code" class="rfc-code">XXXX000000XX0</div>
+          <div class="rfc-legend">
+            <span><i class="dot dot-letters"></i> 4 letras</span>
+            <span><i class="dot dot-date"></i> Fecha (AAMMDD)</span>
+            <span><i class="dot dot-homo"></i> Homonimia</span>
+            <span><i class="dot dot-dv"></i> Dígito verificador</span>
+          </div>
+        </div>
+
+        <div id="status-area"></div>
+        <div id="curp-area"></div>
+
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" id="btn-copiar-completo" class="btn btn-primary btn-sm">Copiar RFC completo</button>
+          <button type="button" id="btn-copiar-10" class="btn btn-secondary btn-sm">Copiar 10 caracteres</button>
+        </div>
+        <div id="copy-feedback" class="copy-feedback" role="status"></div>
+
+        <details open style="margin-top:0.85rem;">
+          <summary style="cursor:pointer;font-weight:700;font-size:0.92rem;">Desglose paso a paso del algoritmo</summary>
+          <ul id="steps-list" class="steps-list"></ul>
+        </details>
+      </div>
+    </section>
+
+    <section class="print-section card" aria-label="Vista previa imprimible">
+      <div class="print-toolbar no-print">
+        <div>
+          <h2 style="margin:0;">3. Resumen imprimible (informativo)</h2>
+          <p style="margin:0.2rem 0 0;font-size:0.86rem;color:#475569;">Elige formato hoja tamaño carta o tarjeta recortable tamaño credencial (85.6 × 54 mm).</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+          <div class="mode-toggle" role="group" aria-label="Formato de impresión">
+            <button type="button" id="btn-modo-carta" aria-pressed="true">Hoja tamaño carta</button>
+            <button type="button" id="btn-modo-tarjeta" aria-pressed="false">Tarjeta credencial</button>
+          </div>
+          <button type="button" id="btn-imprimir" class="btn btn-primary">Imprimir / Guardar PDF</button>
+        </div>
+      </div>
+
+      <article class="print-sheet" aria-label="Hoja informativa tamaño carta">
+        <div class="print-sheet-header">
+          <div>
+            <h3 class="print-sheet-title">Ficha Informativa de RFC — Persona Física</h3>
+            <p class="print-sheet-subtitle">Generada en calculadora-rfc-mx.pages.dev (herramienta independiente)</p>
+          </div>
+          <span class="print-badge-unofficial">Sin validez oficial ante el SAT</span>
+        </div>
+
+        <div class="print-rfc-hero">
+          <div class="label">Clave de Registro Federal de Contribuyentes (13 posiciones)</div>
+          <div id="print-carta-rfc" class="value">XXXX000000XX0</div>
+        </div>
+
+        <div class="print-data-grid">
+          <div class="print-data-item">
+            <div class="k">Nombre completo</div>
+            <div id="print-carta-nombre" class="v">—</div>
+          </div>
+          <div class="print-data-item">
+            <div class="k">Fecha de nacimiento</div>
+            <div id="print-carta-fecha" class="v">—</div>
+          </div>
+          <div class="print-data-item">
+            <div class="k">Raíz (10 posiciones)</div>
+            <div id="print-carta-raiz" class="v">—</div>
+          </div>
+          <div class="print-data-item">
+            <div class="k">Homoclave (3 posiciones)</div>
+            <div id="print-carta-homo" class="v">—</div>
+          </div>
+          <div class="print-data-item">
+            <div class="k">Tipo de contribuyente</div>
+            <div class="v">Persona Física</div>
+          </div>
+          <div class="print-data-item">
+            <div class="k">Origen de la homoclave</div>
+            <div id="print-carta-origen" class="v">Pendiente de cálculo</div>
+          </div>
+        </div>
+
+        <div class="print-disclaimer-box">
+          <strong>DOCUMENTO INFORMATIVO — SIN VALIDEZ OFICIAL ANTE EL SAT.</strong>
+          No sustituye la Constancia de Situación Fiscal (CSF) ni la Cédula de Identificación Fiscal (CIF).
+          Para obtener tu constancia oficial gratuita visita el portal del SAT:
+          <strong>https://www.sat.gob.mx/portal/public/tramites/constancia-de-situacion-fiscal</strong> o SAT ID: <strong>https://satid.sat.gob.mx/</strong>.
+        </div>
+
+        <div class="print-sheet-footer">
+          <span>Fecha de generación local: <strong id="print-carta-generado">—</strong></span>
+          <span>Cálculo 100% local — Sin afiliación al SAT ni al Gobierno de México</span>
+        </div>
+      </article>
+
+      <div class="print-card-wrap" aria-label="Tarjeta informativa recortable tamaño credencial">
+        <div class="cut-guide">
+          <div class="wallet-card">
+            <div class="wallet-card-top">
+              <span class="title">FICHA INFORMATIVA RFC</span>
+              <span class="tag">No oficial</span>
+            </div>
+            <div class="wallet-card-body">
+              <div id="print-tarjeta-rfc" class="wallet-card-rfc">XXXX000000XX0</div>
+              <div class="wallet-card-meta">
+                <div class="row">
+                  <span class="lbl">Nombre:</span>
+                  <span id="print-tarjeta-nombre" class="val">—</span>
+                </div>
+                <div class="row">
+                  <span class="lbl">Nacimiento:</span>
+                  <span id="print-tarjeta-fecha" class="val">—</span>
+                </div>
+                <div class="row">
+                  <span class="lbl">Tipo:</span>
+                  <span id="print-tarjeta-tipo" class="val">Persona Física</span>
+                </div>
+              </div>
+            </div>
+            <div class="wallet-card-foot">
+              DOCUMENTO INFORMATIVO — SIN VALIDEZ OFICIAL ANTE EL SAT. No sustituye CSF ni CIF. Trámite oficial: sat.gob.mx
+            </div>
+          </div>
+        </div>
+        <p class="cut-caption">Tamaño estándar de credencial ISO/IEC 7810 ID-1 (85.6 × 54 mm). Recorta sobre la línea punteada.</p>
+      </div>
+    </section>
+
+    <section class="content-section no-print">
+      <h2>¿Qué es el RFC y cómo se forma?</h2>
+      <p>El <strong>Registro Federal de Contribuyentes (RFC)</strong> es la clave alfanumérica que utiliza el Servicio de Administración Tributaria (SAT) en México para identificar a las personas físicas y morales que realizan alguna actividad económica o están obligadas a presentar declaraciones.</p>
+      <p>Para una <strong>Persona Física</strong>, el RFC consta de <strong>13 caracteres</strong> divididos en cuatro bloques:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Posiciones</th>
+              <th>Bloque</th>
+              <th>Cómo se calcula (ejemplo: Emma Gómez Díaz, 31/12/1956)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 a 4</td>
+              <td>Letras del nombre</td>
+              <td>Inicial + primera vocal interna del paterno (<code>GO</code>), inicial del materno (<code>D</code>) e inicial del nombre (<code>E</code>) → <code>GODE</code>.</td>
+            </tr>
+            <tr>
+              <td>5 a 10</td>
+              <td>Fecha de nacimiento</td>
+              <td>Año (2 dígitos), mes (2 dígitos) y día (2 dígitos) → <code>561231</code>.</td>
+            </tr>
+            <tr>
+              <td>11 y 12</td>
+              <td>Clave de homonimia</td>
+              <td>Suma ponderada de los valores del Anexo 1 sobre el nombre completo y conversión base 34 (Anexo 2) → <code>GR</code>.</td>
+            </tr>
+            <tr>
+              <td>13</td>
+              <td>Dígito verificador</td>
+              <td>Cálculo módulo 11 sobre los 12 caracteres anteriores con la tabla del Anexo 3 → <code>8</code>. Resultado: <strong><code>GODE561231GR8</code></strong>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>¿Quieres revisar todas las tablas, las 41 palabras inconvenientes del Anexo 4 y los casos especiales (un solo apellido, apellidos de 1 o 2 letras, <em>José/María</em>, partículas omitidas)? Consulta la <a href="/algoritmo.html">documentación completa del algoritmo</a>.</p>
+
+      <h3>RFC vs. CURP: ¿en qué se diferencian?</h3>
+      <ul>
+        <li><strong>Institución y propósito:</strong> el RFC lo administra el SAT con fines fiscales; la CURP la administra RENAPO (Secretaría de Gobernación) como clave única de identidad poblacional de 18 caracteres.</li>
+        <li><strong>Palabras inconvenientes:</strong> el SAT usa una lista de <strong>41 palabras</strong> (Anexo 4) y cambia la <strong>4.ª letra</strong> por <code>X</code> (por ejemplo, <code>BUEI</code> → <code>BUEX</code>). La CURP usa 81 palabras y cambia la <strong>2.ª letra</strong> por <code>X</code>.</li>
+        <li><strong>Apellidos cortos o un solo apellido:</strong> en el RFC, si el apellido paterno tiene 1 o 2 letras (como <em>Ek</em> u <em>O</em>), se toman la inicial del paterno, inicial del materno y 2 letras del nombre; si hay un solo apellido, se toman 2 letras del apellido y 2 del nombre.</li>
+      </ul>
+
+      <h3>¿Qué es la homoclave y cuándo puede diferir?</h3>
+      <p>Se suele llamar <strong>homoclave</strong> a los últimos 3 caracteres del RFC (2 de clave diferenciadora de homonimia + 1 dígito verificador). El algoritmo determinista reproduce la fórmula histórica de la SHCP; sin embargo, si ya existía otra persona en el padrón del SAT con el mismo nombre y fecha de nacimiento, el SAT puede asignar una clave distinta. Por eso siempre debes confirmar tu RFC en tu Constancia de Situación Fiscal oficial antes de facturar o firmar un contrato.</p>
+
+      <h3>Cómo descargar tu Constancia de Situación Fiscal (CSF) real del SAT</h3>
+      <ol>
+        <li>Ingresa al <a href="https://www.sat.gob.mx/portal/public/tramites/constancia-de-situacion-fiscal" target="_blank" rel="noopener noreferrer">trámite oficial de Constancia de Situación Fiscal en sat.gob.mx</a> con tu RFC y Contraseña o e.firma.</li>
+        <li>Si no tienes Contraseña activa, puedes solicitarla en línea desde <a href="https://satid.sat.gob.mx/" target="_blank" rel="noopener noreferrer">SAT ID (satid.sat.gob.mx)</a> con tu identificación oficial vigente y un correo electrónico.</li>
+        <li>También puedes acudir sin cita con identificación oficial vigente a cualquier oficina del SAT para obtener tu constancia impresa.</li>
+      </ol>
+
+      <h3>Nota sobre Personas Morales (empresas)</h3>
+      <p>Las personas morales tienen un RFC de <strong>12 caracteres</strong>: 3 letras derivadas de su denominación o razón social, 6 dígitos de la fecha de constitución (AAMMDD) y 3 caracteres de homoclave. Esta herramienta está enfocada exclusivamente en <strong>Personas Físicas</strong> (13 caracteres).</p>
+    </section>
+
+    <section class="content-section no-print" aria-label="Preguntas frecuentes">
+      <h2>Preguntas frecuentes</h2>
+      <details class="faq-item" open>
+        <summary>¿El RFC calculado aquí tiene validez oficial ante el SAT?</summary>
+        <p>No. Es un cálculo informativo y educativo basado en el Instructivo público de la SHCP/SAT. Para trámites fiscales, nómina o facturación CFDI 4.0 debes presentar tu Constancia de Situación Fiscal oficial emitida por el SAT.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Por qué mi homoclave real puede ser distinta a la que calcula la página?</summary>
+        <p>Porque el SAT administra un padrón nacional único y, ante colisiones de homonimia o registros históricos, puede asignar una homoclave diferente. Si ya la conoces, puedes ingresarla en "Opciones avanzadas" para generar tu ficha informativa con tu clave exacta.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Se guardan mis datos personales o se envían por internet?</summary>
+        <p>No. El código JavaScript corre completamente en tu dispositivo. No usamos servidores para el cálculo, no guardamos tus datos en bases de datos ni en cookies.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Qué pasa si solo tengo un apellido o mi apellido tiene partículas como "de la"?</summary>
+        <p>La calculadora aplica automáticamente la Regla 7 (cuando falta apellido paterno o materno) y la Regla 8 / Anexo 5 (omite <code>DE</code>, <code>LA</code>, <code>LAS</code>, <code>DEL</code>, <code>LOS</code>, <code>Y</code>, <code>MC</code>, <code>MAC</code>, <code>VON</code>, <code>VAN</code> y <code>MI</code> al formar las 4 letras, pero conserva el nombre completo en el cálculo de homonimia).</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>Calculadora RFC MX</strong><br>
+          Cálculo determinista 100% en tu navegador según el Instructivo SHCP/SAT.
+        </div>
+        <nav class="footer-links" aria-label="Enlaces legales e informativos">
+          <a href="/">Calculadora</a>
+          <a href="/algoritmo.html">Algoritmo y fuentes</a>
+          <a href="/acerca-de.html">Acerca de</a>
+          <a href="/privacidad.html">Privacidad</a>
+          <a href="/terminos.html">Términos de uso</a>
+          <a href="/contacto.html">Contacto</a>
+        </nav>
+      </div>
+      <div class="footer-note">
+        Esta aplicación tiene fines exclusivamente informativos y educativos. No sustituye la Constancia de Situación Fiscal (CSF) ni la Cédula de Identificación Fiscal (CIF) emitidas por el SAT.
+      </div>
+    </div>
+  </footer>
+
+  <script src="/rfc.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

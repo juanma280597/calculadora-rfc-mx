@@ -1,0 +1,17 @@
+{
+  "name": "Calculadora de RFC Mexicano",
+  "short_name": "RFC MX",
+  "description": "Calcula tu RFC mexicano con homoclave y dígito verificador 100% en tu navegador.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f172a",
+  "lang": "es-MX",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

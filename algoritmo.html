@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algoritmo Oficial del RFC Mexicano (SHCP/SAT) | Calculadora RFC MX</title>
+  <meta name="description" content="Documentación completa del algoritmo del RFC para Personas Físicas: 10 reglas, 41 palabras inconvenientes del Anexo 4, tabla de homonimia (Anexo 1 y 2) y dígito verificador módulo 11 (Anexo 3).">
+  <link rel="canonical" href="https://calculadora-rfc-mx.pages.dev/algoritmo.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Algoritmo Oficial del RFC Mexicano (SHCP/SAT) | Calculadora RFC MX">
+  <meta property="og:description" content="Documentación completa del algoritmo del RFC para Personas Físicas: 10 reglas, 41 palabras inconvenientes del Anexo 4, tabla de homonimia (Anexo 1 y 2) y dígito verificador módulo 11 (Anexo 3).">
+  <meta property="og:url" content="https://calculadora-rfc-mx.pages.dev/algoritmo.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">RFC</span>
+        <span>Calculadora RFC MX</span>
+      </a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a href="/">Calculadora</a>
+        <a href="/algoritmo.html" aria-current="page">Algoritmo</a>
+        <a href="/acerca-de.html">Acerca de</a>
+        <a href="/privacidad.html">Privacidad</a>
+        <a href="/terminos.html">Términos</a>
+        <a href="/contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+  <div class="unofficial-banner no-print">
+    <div class="container">
+      <p><strong>Herramienta informativa independiente (no oficial).</strong> No estamos afiliados al SAT ni al Gobierno de México. Para tramitar o descargar tu Constancia de Situación Fiscal oficial entra al <a href="https://www.sat.gob.mx/portal/public/tramites/constancia-de-situacion-fiscal" target="_blank" rel="noopener noreferrer">portal oficial del SAT</a>.</p>
+    </div>
+  </div>
+  <main class="container" style="padding-top:1.5rem;">
+    <article class="content-section">
+      <h1>Algoritmo del RFC Mexicano (Personas Físicas)</h1>
+      <p>Esta calculadora implementa el <strong>Instructivo para la formación del Registro Federal de Contribuyentes</strong> de la Secretaría de Hacienda y Crédito Público (SHCP) / Servicio de Administración Tributaria (SAT), difundido públicamente en la solicitud de información <strong>INFOMEX 0610100135506</strong>.</p>
+
+      <h2>1. Las 10 reglas para la raíz de 10 caracteres</h2>
+      <ol>
+        <li><strong>Regla 1 (caso general):</strong> primera letra y primera vocal interna del apellido paterno + primera letra del apellido materno + primera letra del nombre.</li>
+        <li><strong>Regla 2 (fecha):</strong> año (2 últimos dígitos), mes (2 dígitos) y día (2 dígitos) en formato <code>AAMMDD</code>.</li>
+        <li><strong>Regla 3 (letras compuestas):</strong> en <code>CH</code> se toma <code>C</code> y en <code>LL</code> se toma <code>L</code>.</li>
+        <li><strong>Regla 4 (apellido paterno de 1 o 2 letras):</strong> inicial del paterno + inicial del materno + dos primeras letras del nombre (ej. <em>Ernesto Ek Rivera</em> → <code>ERER</code>, <em>Álvaro de la O Lozano</em> → <code>OLAL</code>).</li>
+        <li><strong>Regla 5 (apellidos compuestos):</strong> se toma la primera palabra del apellido (tras omitir partículas del Anexo 5).</li>
+        <li><strong>Regla 6 (nombres compuestos con José o María):</strong> si hay dos o más nombres y el primero es <code>MARIA</code>, <code>MA</code>, <code>MA.</code>, <code>JOSE</code>, <code>J</code> o <code>J.</code>, se omite y se usa la siguiente palabra.</li>
+        <li><strong>Regla 7 (un solo apellido):</strong> dos primeras letras del único apellido (paterno o materno) + dos primeras letras del nombre (ej. <em>Juan Martínez</em> → <code>MAJU</code>).</li>
+        <li><strong>Regla 8 (Anexo 5 — partículas omitidas):</strong> se excluyen <code>DE</code>, <code>LA</code>, <code>LAS</code>, <code>MC</code>, <code>VON</code>, <code>DEL</code>, <code>LOS</code>, <code>Y</code>, <code>MAC</code>, <code>VAN</code> y <code>MI</code>.</li>
+        <li><strong>Regla 9 (Anexo 4 — 41 palabras inconvenientes):</strong> si las 4 letras forman alguna de las 41 palabras de la lista oficial, se reemplaza la <strong>4.ª letra</strong> por <code>X</code>.</li>
+        <li><strong>Regla 10 (caracteres especiales):</strong> signos como apóstrofes, guiones o puntos dentro de las palabras se excluyen (ej. <em>O'farril</em> → <code>OFARRIL</code>). Cuando interviene <code>Ñ</code> en las 4 letras iniciales, se sustituye por <code>X</code>.</li>
+      </ol>
+
+      <h2>2. Anexo 4: las 41 palabras inconvenientes oficiales del SAT</h2>
+      <p>A diferencia de la CURP (81 palabras y cambio en la 2.ª letra), el SAT define exactamente 41 palabras inconvenientes y sustituye la <strong>última (4.ª) letra</strong> por <code>X</code>:</p>
+      <p style="font-family:var(--font-mono);font-size:0.88rem;background:var(--surface-alt);padding:0.85rem;border-radius:8px;line-height:1.8;">
+        BUEI, BUEY, CACA, CACO, CAGA, CAGO, CAKA, CAKO, COGE, COJA, COJE, COJI, COJO, CULO, FETO, GUEY, JOTO, KACA, KACO, KAGA, KAGO, KAKA, KOGE, KOJO, KULO, MAME, MAMO, MEAR, MEAS, MEON, MION, MOCO, MULA, PEDA, PEDO, PENE, PUTA, PUTO, QULO, RATA, RUIN.
+      </p>
+
+      <h2>3. Anexos 1 y 2: clave diferenciadora de homonimia (posiciones 11 y 12)</h2>
+      <p>Se toma el nombre completo en orden <code>APELLIDO_PATERNO APELLIDO_MATERNO NOMBRE(S)</code> sin acentos ni diéresis, conservando <code>Ñ</code> y <code>&amp;</code>. Cada carácter se traduce a 2 dígitos según el Anexo 1, se antepone un <code>0</code>, y se suman los productos <code>par * segundo_dígito</code> para cada par consecutivo. De la suma total se toman los últimos 3 dígitos (<code>suma % 1000</code>) y se dividen entre <code>34</code>; el cociente y el residuo se convierten usando el alfabeto del Anexo 2 (<code>123456789ABCDEFGHIJKLMNPQRSTUVWXYZ</code>, sin <code>0</code> ni <code>O</code>).</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Carácter</th><th>Valor</th>
+              <th>Carácter</th><th>Valor</th>
+              <th>Carácter</th><th>Valor</th>
+              <th>Carácter</th><th>Valor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Espacio / 0</td><td>00</td><td>A</td><td>11</td><td>J</td><td>21</td><td>S</td><td>32</td></tr>
+            <tr><td>1 – 9</td><td>01 – 09</td><td>B – I</td><td>12 – 19</td><td>K – R</td><td>22 – 29</td><td>T – Z</td><td>33 – 39</td></tr>
+            <tr><td>&amp;</td><td>10</td><td></td><td></td><td></td><td></td><td>Ñ</td><td>40</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>4. Anexo 3: dígito verificador módulo 11 (posición 13)</h2>
+      <p>Sobre los 12 caracteres formados (<code>RFC10 + homonimia</code>), se asigna a cada carácter su valor del Anexo 3 (<code>0–9</code> = 0–9, <code>A–N</code> = 10–23, <code>&amp;</code> = 24, <code>O–Z</code> = 25–36, espacio = 37, <code>Ñ</code> = 38) y se multiplica por su peso descendente de <code>13</code> a <code>2</code>. Con <code>residuo = suma % 11</code>:</p>
+      <ul>
+        <li>Si <code>residuo === 0</code> → dígito <code>0</code>.</li>
+        <li>Si <code>11 - residuo === 10</code> → dígito <code>A</code>.</li>
+        <li>En cualquier otro caso → <code>11 - residuo</code> (del <code>1</code> al <code>9</code>).</li>
+      </ul>
+
+      <h2>5. Limitaciones y fuentes</h2>
+      <ul>
+        <li><strong>Colisiones en el padrón del SAT:</strong> el algoritmo es determinista y no consulta la base de datos interna del SAT. Si existe homonimia previa, el SAT puede asignar una homoclave distinta.</li>
+        <li><strong>Fuente oficial base:</strong> Instructivo para la formación del RFC (SHCP/SAT, solicitud INFOMEX 0610100135506), documentado también en <a href="https://solucionfactible.com/sfic/capitulos/timbrado/rfc-anexos.jsp" target="_blank" rel="noopener noreferrer">Solución Factible (Anexos 1–6)</a> y contrastado con vectores públicos de <a href="https://github.com/josketres/rfc-facil-js" target="_blank" rel="noopener noreferrer">rfc-facil-js</a>.</li>
+        <li><strong>Trámite oficial:</strong> <a href="https://www.sat.gob.mx/portal/public/tramites/constancia-de-situacion-fiscal" target="_blank" rel="noopener noreferrer">Constancia de Situación Fiscal en sat.gob.mx</a>.</li>
+      </ul>
+    </article>
+  </main>
+  <footer class="site-footer no-print">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong>Calculadora RFC MX</strong><br>
+          Cálculo determinista 100% en tu navegador según el Instructivo SHCP/SAT.
+        </div>
+        <nav class="footer-links" aria-label="Enlaces legales e informativos">
+          <a href="/">Calculadora</a>
+          <a href="/algoritmo.html">Algoritmo y fuentes</a>
+          <a href="/acerca-de.html">Acerca de</a>
+          <a href="/privacidad.html">Privacidad</a>
+          <a href="/terminos.html">Términos de uso</a>
+          <a href="/contacto.html">Contacto</a>
+        </nav>
+      </div>
+      <div class="footer-note">
+        Esta aplicación tiene fines exclusivamente informativos y educativos. No sustituye la Constancia de Situación Fiscal (CSF) ni la Cédula de Identificación Fiscal (CIF) emitidas por el SAT.
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
