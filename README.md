@@ -24,5 +24,5 @@ npm test
 
 ## Notas de mantenimiento
 
-- El correo de contacto en `contacto.html` (`juanma280597+rfc@gmail.com`) es un alias provisional que puede ajustarse si se prefiere otra dirección.
+- El correo de contacto configurado en `contacto.html` y `privacidad.html` es `pb09mvcj@mail.grokbot.com` (buzón del asistente, autorizado por Juan para mantener privado su Gmail personal y avisarle si llega algún mensaje).
 - Consulta `ALGORITMO.md` para la documentación técnica completa y las fuentes verificadas.

@@ -634,7 +634,93 @@ test("Sitemap, robots.txt y manifest existen y son coherentes con el dominio", (
   const manifest = JSON.parse(fs.readFileSync(path.join(rootDir, "manifest.webmanifest"), "utf8"));
 
   assert.match(sitemap, /https:\/\/calculadora-rfc-mx\.pages\.dev\//);
-  assert.match(sitemap, /algoritmo\.html/);
+  assert.match(sitemap, /calculadora-rfc-mx\.pages\.dev\/algoritmo<\/loc>/);
   assert.match(robots, /Sitemap: https:\/\/calculadora-rfc-mx\.pages\.dev\/sitemap\.xml/);
   assert.equal(manifest.lang, "es-MX");
+});
+
+function walkFiles(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkFiles(full));
+    else out.push(full);
+  }
+  return out;
+}
+
+test("404.html existe, está en es-MX, tiene noindex,nofollow y enlaza a / y /algoritmo", () => {
+  const rootDir = path.join(__dirname, "..");
+  const file = path.join(rootDir, "404.html");
+  assert.equal(fs.existsSync(file), true);
+  const html = fs.readFileSync(file, "utf8");
+  assert.match(html, /<html lang="es-MX">/);
+  assert.match(html, /<meta name="robots" content="noindex, nofollow">/);
+  assert.match(html, /Página no encontrada/);
+  assert.match(html, /href="\/"/);
+  assert.match(html, /href="\/algoritmo"/);
+  assert.match(html, /styles\.css/);
+  assert.match(html, /class="site-header/);
+  assert.match(html, /class="site-footer/);
+});
+
+test("sitemap.xml usa URLs sin extensión y no incluye /404", () => {
+  const rootDir = path.join(__dirname, "..");
+  const sitemap = fs.readFileSync(path.join(rootDir, "sitemap.xml"), "utf8");
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  assert.deepEqual(locs, [
+    "https://calculadora-rfc-mx.pages.dev/",
+    "https://calculadora-rfc-mx.pages.dev/algoritmo",
+    "https://calculadora-rfc-mx.pages.dev/acerca-de",
+    "https://calculadora-rfc-mx.pages.dev/privacidad",
+    "https://calculadora-rfc-mx.pages.dev/terminos",
+    "https://calculadora-rfc-mx.pages.dev/contacto",
+  ]);
+  assert.equal((sitemap.match(/<lastmod>2026-12-23<\/lastmod>/g) || []).length, 6);
+  assert.doesNotMatch(sitemap, /\.html/);
+  assert.doesNotMatch(sitemap, /\/404/);
+});
+
+test("Ningún HTML usa .html en enlaces internos, canonical ni og:url", () => {
+  const rootDir = path.join(__dirname, "..");
+  const pages = fs.readdirSync(rootDir).filter((f) => f.endsWith(".html") && !f.startsWith("google"));
+  assert.ok(pages.includes("404.html"));
+  for (const file of pages) {
+    const html = fs.readFileSync(path.join(rootDir, file), "utf8");
+    const hrefs = [...html.matchAll(/(?:href|content)="([^"]*)"/g)].map((m) => m[1]);
+    for (const v of hrefs) {
+      if (v.includes(".html")) {
+        assert.fail(`${file} contiene referencia .html: ${v}`);
+      }
+    }
+    assert.doesNotMatch(html, /href="\/[^"]*\.html"/, `${file} tiene enlace interno .html`);
+    const canon = html.match(/<link rel="canonical" href="([^"]+)"/);
+    if (file !== "404.html") {
+      assert.ok(canon, `${file} sin canonical`);
+      assert.doesNotMatch(canon[1], /\.html/);
+    }
+  }
+});
+
+test("No queda el correo Gmail anterior y contacto.html usa pb09mvcj@mail.grokbot.com", () => {
+  const rootDir = path.join(__dirname, "..");
+  for (const file of walkFiles(rootDir)) {
+    const txt = fs.readFileSync(file, "utf8");
+    assert.equal(
+      txt.toLowerCase().includes(["juanma280597", "+rfc", "@gmail.com"].join("")),
+      false,
+      `${path.relative(rootDir, file)} todavía contiene el correo anterior`
+    );
+  }
+  const contacto = fs.readFileSync(path.join(rootDir, "contacto.html"), "utf8");
+  assert.match(contacto, /mailto:pb09mvcj@mail\.grokbot\.com/);
+});
+
+test("google771980a2437c3e80.html existe intacto", () => {
+  const rootDir = path.join(__dirname, "..");
+  const file = path.join(rootDir, "google771980a2437c3e80.html");
+  assert.equal(fs.existsSync(file), true);
+  assert.equal(fs.readFileSync(file, "utf8").trim(), "google-site-verification: google771980a2437c3e80.html");
+  assert.equal(fs.readFileSync(file).length, 53);
 });
